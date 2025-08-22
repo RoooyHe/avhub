@@ -1,16 +1,17 @@
 # -*- encoding: utf-8 -*-
-import re
+import asyncio
 import json
 import os
-import asyncio
-import aiohttp
+import re
 from concurrent.futures import ThreadPoolExecutor
+from typing import List, Set
+
 from bs4 import BeautifulSoup
 from curl_cffi import requests
 from omegaconf import DictConfig
+
 from utils.logger import setup_logger
-from typing import List, Set, Dict, Any
-from aiohttp import ClientTimeout
+
 
 class AVSpider:
     def __init__(self, av_code, source_url, proxy_url, use_proxy, cfg: DictConfig):

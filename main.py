@@ -1,25 +1,21 @@
 # -*- encoding: utf-8 -*-
-import os
-import requests
-import json
-from bs4 import BeautifulSoup
-from typing import Union
-from fastapi import FastAPI
-from fastapi.responses import JSONResponse
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi import FastAPI, HTTPException
-import random
-from utils.spider import *
-import hydra
-from utils.logger import setup_logger
-import schedule
-import time
-from contextlib import asynccontextmanager
 import pathlib
-import re
-from concurrent.futures import ThreadPoolExecutor
-import asyncio
+import random
+import time
 from collections import Counter
+from contextlib import asynccontextmanager
+
+import hydra
+import requests
+import schedule
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
+
+from utils.spider import *
+
 
 @hydra.main(config_path='data/', config_name='config', version_base=None)
 def main(cfg: DictConfig):
@@ -36,6 +32,14 @@ def main(cfg: DictConfig):
         logger.info("Application shutdown")
 
     app = FastAPI(lifespan=lifespan)
+
+    # 添加根路径重定向
+    @app.get("/")
+    async def root():
+        return RedirectResponse(url="/index.html")
+        
+    # 挂载静态文件目录
+    app.mount("/", StaticFiles(directory="web", html=True), name="static")
 
     app.add_middleware(
         CORSMiddleware,

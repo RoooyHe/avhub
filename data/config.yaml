@@ -6,15 +6,15 @@ app:
   cors_headers: ["*"]
 
 files:
-  hacg_json_path: "/app/data/hacg.json"
-  video_urls_txt_path: "/app/data/video_urls.txt"
+  hacg_json_path: "./hacg.json"
+  video_urls_txt_path: "./video_urls.txt"
 
 av_spider:
-  source_url: "https://missav.ai/cn/search/"
-  proxy_url: "http://192.168.50.3:7890" # http or socks5 proxy
-  use_proxy: false
+  source_url: "https://missav.ws/cn/search/"
+  proxy_url: "http://127.0.0.1:7890" # http or socks5 proxy
+  use_proxy: true
   use_cache: true  # 是否启用缓存
-  cache_dir: "/app/data/.av"  # 缓存目录路径
+  cache_dir: "./.av"  # 缓存目录路径
 
 hacg_spider:
   source_url: "https://www.hacg.mov"
